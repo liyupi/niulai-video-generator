@@ -1,0 +1,25 @@
+{
+  "name": "niulai-video-generator",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "牛来动画生成器 — 输入一段小故事，产出 100% 还原《牛来》风格的抽象动画（含字幕与配音）",
+  "scripts": {
+    "gen": "tsx src/cli.ts",
+    "web": "tsx src/server.ts",
+    "test:pipeline": "tsx src/dev/test-pipeline.ts",
+    "test:regression": "tsx src/dev/regression.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.171.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

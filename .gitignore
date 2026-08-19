@@ -1,0 +1,24 @@
+node_modules/
+out/
+
+# 凭据。仓库里只放 .env.example，真实的 .env 永远不提交
+.env
+.env.local
+.env.*.local
+
+# 原片截图与剧照。这些是《牛来》的版权素材，**不能**随仓库分发，
+# 只在本地跑视觉校验工具（refshot / swatch）时需要。
+# 取用方式见 README 的「参考素材」一节。
+research/screenshots/
+research/zalora/
+
+# 渲染中间产物
+frames/
+*.mp4
+*.mov
+*.wav
+*.srt
+
+.DS_Store
+**/.DS_Store
+*.log

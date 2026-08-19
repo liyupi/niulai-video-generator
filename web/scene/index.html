@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>牛来渲染台</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        overflow: hidden;
+      }
+      #frame {
+        position: relative;
+        overflow: hidden;
+      }
+      #stage {
+        display: block;
+      }
+      /* 字幕走 DOM 而非 ffmpeg drawtext：中文字体、字重、行距在浏览器里更可控，
+         而且与画面同一次截图产出，不存在二次合成的时间错位 */
+      #subtitle {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        line-height: 1.35;
+        white-space: pre;
+        pointer-events: none;
+        letter-spacing: 0.02em;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="frame">
+      <canvas id="stage"></canvas>
+      <div id="subtitle"></div>
+    </div>
+    <script type="module">
+      import * as scene from '/web/scene/scene.js';
+      window.NIULAI = scene;
+      window.NIULAI_READY = true;
+    </script>
+  </body>
+</html>

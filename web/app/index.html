@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>牛来动画生成器</title>
+    <link rel="stylesheet" href="/web/app/style.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark">牛</span>
+        <div class="brand-text">
+          <h1>牛来动画生成器</h1>
+          <p>输入一段你的破事，把它变成一头牛在草原上的哲学时刻</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="dot"></span>
+        <span id="status-text">待命</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="composer">
+        <label class="field">
+          <span class="field-label">你的小故事</span>
+          <textarea
+            id="story"
+            rows="3"
+            placeholder="例如：我存了三年的钱买了只股票，第二天就跌停了"
+          >我存了三年的钱买了只股票，第二天就跌停了</textarea>
+        </label>
+
+        <div class="controls">
+          <label class="slider">
+            <span class="field-label">粗糙度 <b id="jank-value">100</b></span>
+            <input id="jank" type="range" min="0" max="100" value="100" step="5" />
+            <span class="slider-hint">拉满即 100% 还原原片的「大片质感」</span>
+          </label>
+
+          <div class="toggles">
+            <label class="chip">
+              <input type="radio" name="quality" value="preview" checked />
+              <span>预览 854×480</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="quality" value="final" />
+              <span>成片 1920×1080</span>
+            </label>
+            <label class="chip">
+              <input id="offline" type="checkbox" />
+              <span>离线规则引擎</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="go" class="primary">生成动画</button>
+            <button id="golden" class="ghost">复刻原片「绊倒体」</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stages" id="stages"></section>
+
+      <div class="workspace">
+        <section class="panel" id="panel-script">
+          <h2>分镜与台词</h2>
+          <div class="panel-body" id="script-body">
+            <p class="placeholder">等待生成…</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-timeline">
+          <h2>时间轴<small>字幕时间由配音实测时长反推，误差恒为 0</small></h2>
+          <div class="panel-body" id="timeline-body">
+            <p class="placeholder">等待配音…</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel wide" id="panel-result">
+        <h2>成片</h2>
+        <div class="panel-body">
+          <div id="progress-wrap" class="progress-wrap hidden">
+            <div class="progress"><div id="progress-bar"></div></div>
+            <span id="progress-label">0 / 0 帧</span>
+          </div>
+          <video id="player" controls playsinline class="hidden"></video>
+          <div id="assert-body" class="asserts"></div>
+          <p class="placeholder" id="result-placeholder">还没有成片</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/web/app/app.js"></script>
+  </body>
+</html>
