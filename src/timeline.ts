@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import process from 'node:process';
 import { stretchAudio } from './audio/stretch.js';
 import { SPEC, type JankParams, type Quality } from './config.js';
 import { createProvider, type TtsProvider } from './tts/index.js';
@@ -33,7 +34,7 @@ export async function buildTimeline(
   opts: BuildTimelineOptions,
 ): Promise<Timeline> {
   const { quality, jank, audioDir } = opts;
-  const provider: TtsProvider = await createProvider(opts.ttsProvider ?? 'say');
+  const provider: TtsProvider = await createProvider(opts.ttsProvider ?? (process.env.TTS_PROVIDER?.trim() || 'say'));
   const rng = createRng(`${draft.sourceStory}::${jank.jank}::tts`);
 
   const shots: TimedShot[] = [];

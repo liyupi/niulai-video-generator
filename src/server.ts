@@ -50,6 +50,7 @@ async function handleGenerate(url: URL, res: import('node:http').ServerResponse)
   const story = url.searchParams.get('story')?.trim() ?? '';
   const golden = url.searchParams.get('golden') === '1';
   const offline = url.searchParams.get('offline') === '1';
+  const ttsProvider = process.env.TTS_PROVIDER?.trim() || 'say';
   const jankLevel = Number(url.searchParams.get('jank') ?? 100);
   const qualityKey = url.searchParams.get('quality') === 'final' ? 'final' : 'preview';
 
@@ -89,6 +90,7 @@ async function handleGenerate(url: URL, res: import('node:http').ServerResponse)
       quality,
       jank,
       audioDir: resolve(outDir, 'audio'),
+      ttsProvider,
     });
     send('timeline', {
       totalMs: timeline.totalMs,
@@ -103,7 +105,7 @@ async function handleGenerate(url: URL, res: import('node:http').ServerResponse)
     });
 
     send('stage', { key: 'score', label: '生成错位配乐、廉价音效与跑调片尾曲' });
-    const tracks = await buildScore(timeline, jank, outDir);
+    const tracks = await buildScore(timeline, jank, outDir, { ttsProvider });
     send('score', { tracks: tracks.map((t) => ({ kind: t.kind, delayMs: t.delayMs, label: t.label })) });
 
     send('stage', { key: 'render', label: '逐帧渲染画面' });

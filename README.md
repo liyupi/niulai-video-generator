@@ -35,7 +35,7 @@ npm run web        # http://127.0.0.1:5178
 
 ## 环境要求
 
-- macOS（配音用系统内置的 `say`）
+- macOS 或 Windows（macOS 使用系统 `say`，Windows 使用系统 SAPI）
 - Node 22+、`ffmpeg` / `ffprobe`
 - `cp .env.example .env`，填 `DEEPSEEK_API_KEY`；不配也能跑，会自动走离线规则引擎
 
@@ -374,7 +374,7 @@ src/
   assert.ts           硬断言
   config.ts           粗糙度参数派生、成片规格
   script/             剧本层：prompt / DeepSeek / 规则兜底 / 校验 / 结构规整 / 词表
-  tts/                配音 Provider（say 已实现，腾讯云占位）
+  tts/                配音 Provider（say / windows 已实现，腾讯云占位）
   audio/              配乐、音效、片尾曲、音频拉伸
   render/             Playwright 逐帧截图与静态服务
   dev/                各层的探针脚本与回归
@@ -386,7 +386,16 @@ research/             真实台词库、剧照、画风分析
 
 ## 换配音引擎
 
-`src/tts/tencent.ts` 是占位实现。契约很简单：产出单声道 44.1kHz PCM wav，并在**全部加工完成之后**返回实测时长。只要守住这一点，时间轴、字幕、渲染、合成一行都不用改，`.env` 里把 `TTS_PROVIDER` 改成 `tencent` 即可。
+`src/tts/tencent.ts` 是占位实现。Provider 契约很简单：产出单声道 44.1kHz PCM wav，并在**全部加工完成之后**返回实测时长。只要守住这一点，时间轴、字幕、渲染、合成一行都不用改。
+
+Windows 使用系统自带的 SAPI 中文音色，不需要额外的云服务凭据：
+
+```dotenv
+TTS_PROVIDER=windows
+TTS_WINDOWS_VOICE=Microsoft Huihui Desktop
+```
+
+`TTS_WINDOWS_VOICE` 必须与系统已安装的语音名称完全一致；留空时使用 `Microsoft Huihui Desktop`。Windows SAPI 不提供 macOS `say` 的片尾清唱接口，因此 Windows 模式会跳过可选的片尾清唱，其他配音、字幕、时间轴和配乐照常生成。
 
 之所以先用 `say`，不是因为免费，是因为它的中文音色平板、断句错位、零情绪，和原片业余配音的违和感高度一致——云端 TTS 太专业，反而要费力弄糙。
 
