@@ -69,7 +69,11 @@ export async function createProvider(name: string): Promise<TtsProvider> {
       const { TencentProvider } = await import('./tencent.js');
       return new TencentProvider();
     }
+    case 'windows': {
+      const { WindowsProvider } = await import('./windows.js');
+      return new WindowsProvider();
+    }
     default:
-      throw new Error(`未知的 TTS_PROVIDER: ${name}（可选 say / tencent）`);
+      throw new Error(`未知的 TTS_PROVIDER: ${name}（可选 say / windows / tencent）`);
   }
 }

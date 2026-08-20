@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import process from 'node:process';
 import type { JankParams } from '../config.js';
 import type { Timeline } from '../types.js';
 import { probeDurationMs, run } from '../util/proc.js';
@@ -164,12 +165,17 @@ export async function buildScore(
   timeline: Timeline,
   jank: JankParams,
   outDir: string,
+  opts: { ttsProvider?: string } = {},
 ): Promise<ScoreTrack[]> {
   const dir = resolve(outDir, 'score');
   await mkdir(dir, { recursive: true });
   const tracks: ScoreTrack[] = [await buildBgm(timeline, jank, dir)];
   tracks.push(...(await buildSfx(timeline, jank, dir)));
-  const song = await buildEndSong(timeline, dir, timeline.endSongLyric ?? '');
-  if (song) tracks.push(song);
+  // 片尾清唱目前使用 macOS say；其他 provider 先跳过，避免 Windows 运行到这里才调用 say。
+  const ttsProvider = opts.ttsProvider ?? (process.env.TTS_PROVIDER?.trim() || 'say');
+  if (ttsProvider === 'say') {
+    const song = await buildEndSong(timeline, dir, timeline.endSongLyric ?? '');
+    if (song) tracks.push(song);
+  }
   return tracks;
 }

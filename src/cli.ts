@@ -111,6 +111,7 @@ function parseArgs(argv: string[]): Args {
 const args = parseArgs(process.argv.slice(2));
 const jank = deriveJank(args.jank);
 const quality = QUALITY[args.quality];
+const ttsProvider = process.env.TTS_PROVIDER?.trim() || 'say';
 
 await rm(args.outDir, { recursive: true, force: true });
 await mkdir(args.outDir, { recursive: true });
@@ -145,6 +146,7 @@ const timeline: Timeline = await buildTimeline(outcome.draft, {
   quality,
   jank,
   audioDir: resolve(args.outDir, 'audio'),
+  ttsProvider,
 });
 done(`${(timeline.totalMs / 1000).toFixed(2)}s / ${timeline.lines.length} 句 / ${timeline.totalFrames} 帧`);
 for (const l of timeline.lines) {
@@ -158,7 +160,7 @@ if (args.noScore) {
   console.log(`[3/${TOTAL}] 配乐（已跳过）`);
 } else {
   done = stage(3, TOTAL, '生成错位配乐、廉价音效与跑调片尾曲');
-  tracks = await buildScore(timeline, jank, args.outDir);
+  tracks = await buildScore(timeline, jank, args.outDir, { ttsProvider });
   done(`${tracks.length} 条音轨`);
   for (const t of tracks) console.log(`      ${t.kind.padEnd(7)} @${String(t.delayMs).padStart(6)}ms  ${t.label}`);
 }
